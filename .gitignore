@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.xp3
+*.zip
+*.ks
+*.dat
+*.tjs
+*.jsonl
+*.sav
+*.log
+.env
+.DS_Store

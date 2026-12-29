@@ -1,6 +1,10 @@
 # ![纸上的魔法使 · Steam 高清版简中精校补丁](docs/images/cover.svg)
 
-**[下载 v1.0.1 补丁（ZIP）](https://github.com/verg1l0/kamimaho-hd-cn/releases/download/v1.0.1/Kamimaho-HD-CN-1.0.1-XP3.zip)**　·　[安装与卸载](docs/installation.md)　·　[更新记录](CHANGELOG.md)　·　[问题反馈](https://github.com/verg1l0/kamimaho-hd-cn/issues/new/choose)
+**下载 v1.0.1**　[鲲站直链（ZIP）](https://dl.imoe.uk/moyu/57dca7b7-b192-4edb-be2a-11a73d87e781.zip)　·　[GitHub 原包（ZIP）](https://github.com/verg1l0/kamimaho-hd-cn/releases/download/v1.0.1/Kamimaho-HD-CN-1.0.1-XP3.zip)
+
+任选一个下载即可。鲲站包解压后多一层文件夹，里面的补丁和说明与 GitHub 原包完全相同。若直链失效，可从[鲲站资源页](https://www.moyu.moe/resource/36317)获取。
+
+[安装与卸载](docs/installation.md)　·　[校验工具](tools/README.md)　·　[更新记录](CHANGELOG.md)　·　[问题反馈](https://github.com/verg1l0/kamimaho-hd-cn/issues/new/choose)
 
 这是《纸上的魔法使》的非官方简中精校补丁。以日文 1.6 版剧本为准，参考高清版官方中文和活字同好会的民间译文，逐句校订了 **47 章、44,521 条正文**。保留高清版原有的画面、语音和图片选项。
 
@@ -10,7 +14,7 @@
 
 1. 完全退出游戏。在 Steam 库里右键游戏，选「管理 → 浏览本地文件」。
 2. [核对游戏和 DLC 版本](docs/installation.md#核对文件)。打开游戏的 `arc` 文件夹，确认里面有 `patch.xp3`。如果已有 `patch2.xp3` 或其他编号补丁，**请勿覆盖**，先看[升级与冲突](docs/installation.md#升级与冲突)。
-3. 解压上方下载的 ZIP，把里面的 `arc/patch2.xp3` 复制到游戏的 `arc` 文件夹。保留原有的 `patch.xp3`。
+3. 解压 ZIP，找到里面的 `arc` 文件夹。只把其中的 `patch2.xp3` 复制到游戏已有的 `arc` 文件夹，保留原有的 `patch.xp3`。
 4. 从 Steam 启动游戏。标题菜单右下角出现 **「简中精校版 v1.0.1」**，就说明补丁已加载。
 
 <img src="docs/images/version.png" alt="按标题脚本渲染的位置示意，版本号在退出按钮下方" width="390">

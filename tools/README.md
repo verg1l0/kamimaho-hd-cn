@@ -4,12 +4,23 @@
 
 [check.py](check.py) 是可独立运行的只读工具。需要 Python 3.11 或更高版本，只使用标准库。它从本地读取文件，既不联网，也不安装、移动或删除文件。检查补丁时不会执行或显示剧本内容。
 
-在仓库根目录打开终端。请把示例路径换成自己的路径，每次选择一条命令。
+## 核对下载的 ZIP
+
+从[项目首页](../README.md)下载的 GitHub 原包和鲲站托管包都可以直接检查，无须解压或改名。请使用 [main 分支的最新版工具](https://github.com/verg1l0/kamimaho-hd-cn/blob/main/tools/check.py)。v1.0.1 发布页的 Source code 里保留了当时的旧工具，只识别 GitHub 原包。
+
+在仓库根目录打开终端，将引号内的路径换成实际下载的 ZIP 路径。
 
 ```powershell
-# 下载后，核对完整 ZIP
 python -I -B tools/check.py --zip ".\Kamimaho-HD-CN-1.0.1-XP3.zip"
+```
 
+校验通过时会显示版本号和匹配的发行包。鲲站会重新打包，GitHub 的 `SHA256SUMS.txt` 只适用于 GitHub 原包。工具只认可核对过的两份完整 ZIP，文件名不影响结果。若校验失败，请先不要安装，确认下载的是补丁而非 Source code，必要时从另一渠道重新下载。
+
+## 检查游戏目录
+
+根据安装进度选择一条命令，把示例路径换成游戏根目录。
+
+```powershell
 # 复制前，检查游戏版本、DLC 和已有的编号补丁
 python -I -B tools/check.py --before "D:\游戏目录"
 
@@ -23,6 +34,8 @@ python -I -B tools/check.py "D:\游戏目录"
 
 ## 开发与测试
 
-使用 `python -B -m unittest discover -s tools -v` 运行虚构文件测试。无需下载游戏或补丁。发布新版本时，先核实两份原件、XP3 和最终 ZIP 的摘要，再同步更新脚本常量、安装说明和首页下载入口。
+使用 `python -B -m unittest discover -s tools -v` 运行虚构文件测试。无需下载游戏或补丁。
+
+发布新版本或鲲站重新打包时，从两个公开入口下载最终 ZIP。核对文件清单，除鲲站增加的外层目录外，只应包含 `arc/patch2.xp3` 和 `精校补丁使用说明.txt`，两份包内的对应文件必须逐字节一致。确认后再更新 `ZIP_BY_SHA256` 和首页链接，分别使用 `--zip` 复验两个下载件。版本变化时同时核对游戏原件、XP3 摘要和安装说明。
 
 [MIT 许可证](LICENSE)仅适用于本目录内的工具、测试和说明。游戏、补丁、图片和译文不在许可范围内。

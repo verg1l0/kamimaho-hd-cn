@@ -7,7 +7,11 @@ import stat
 import sys
 
 VERSION = "v1.0.1"
-ZIP_SHA = "479d0cf09dfd0493d74d9e5c5b22095cef0974f0b092e216b5d60e937c4ea6f0"
+# 鲲站重新打包后整包摘要会变。核对原包与托管包的全部文件后再更新。
+ZIP_BY_SHA256 = {
+    "479d0cf09dfd0493d74d9e5c5b22095cef0974f0b092e216b5d60e937c4ea6f0": "GitHub 原包",
+    "381d03e07733fcb1636b14362eeb47b95ddabda24e87d58eaaa692687f65a683": "鲲站托管包",
+}
 BASE = {
     "data.xp3": "3e1b7a37c1994bf66c91db3d7b29a21eeaba71f587b0e7c290810400e2d03845",
     "arc/patch.xp3": "57ce492f4e58e3ace636ab25243456e89b7fdbac0f15a1e4125869edf30d2ffa",
@@ -46,9 +50,10 @@ def sha256(path):
 
 def check_zip(path):
     inspect_path(path, "下载的 ZIP")
-    if sha256(path) != ZIP_SHA:
-        raise CheckError(f"与 {VERSION} 的发行 ZIP 不符，请核对下载版本，勿使用源代码压缩包。")
-    return f"下载的 ZIP 与 {VERSION} 发行包一致。"
+    package = ZIP_BY_SHA256.get(sha256(path))
+    if package is None:
+        raise CheckError(f"ZIP 与 {VERSION} 的两个发行包均不符。请从项目首页重新下载补丁，勿使用源代码压缩包。")
+    return f"ZIP 校验通过（{VERSION}，{package}）。"
 
 
 def check_game(root, before):
@@ -92,7 +97,7 @@ def main(argv=None):
     parser.add_argument("path", type=Path, help="游戏根目录，或配合 --zip 指定发行 ZIP 路径")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--before", action="store_true", help="检查首次安装条件")
-    group.add_argument("--zip", action="store_true", help="只核对下载的 ZIP")
+    group.add_argument("--zip", action="store_true", help="核对完整 ZIP，自动识别 GitHub 原包和鲲站托管包")
     args = parser.parse_args(argv)
     try:
         print(check_zip(args.path) if args.zip else check_game(args.path, args.before))

@@ -25,7 +25,7 @@ class InstallTests(unittest.TestCase):
             (self.root / name).write_bytes(content)
         self.enterContext(patch.multiple(
             check, BASE={name: sha(data) for name, data in base.items()},
-            PATCH_SHA=sha(b"new"), LEGACY_SHA=sha(b"old"), ZIP_SHA=sha(b"zip")
+            PATCH_SHA=sha(b"new"), LEGACY_SHA=sha(b"old")
         ))
 
     def invoke(self, *args, code=1, path=None):
@@ -88,12 +88,25 @@ class InstallTests(unittest.TestCase):
         with patch.object(check, "sha256", side_effect=PermissionError):
             self.assertIn("无法读取", self.invoke("--before", code=2))
 
-    def test_zip_digest(self):
-        archive = self.root / "下载.zip"
+    def test_zip_identifies_both_packages_by_content(self):
+        archive = self.root / "重新命名的下载 (1).zip"
+        # 只替换摘要，实际配置中漏掉任一渠道时测试仍应失败。
+        packages = {sha(label.encode()): label for label in check.ZIP_BY_SHA256.values()}
+        with patch.object(check, "ZIP_BY_SHA256", packages):
+            for label in ("GitHub 原包", "鲲站托管包"):
+                with self.subTest(label=label):
+                    content = label.encode()
+                    archive.write_bytes(content)
+                    output = self.invoke("--zip", path=archive, code=0)
+                    self.assertIn(label, output)
+                    self.assertIn(check.VERSION, output)
+                    archive.write_bytes(content + b"!")
+                    self.assertIn("不符", self.invoke("--zip", path=archive))
+
+    def test_zip_missing_or_misleading_name(self):
+        archive = self.root / "Kamimaho-HD-CN-1.0.1-XP3.zip"
         self.assertIn("找不到 ZIP", self.invoke("--zip", path=archive))
-        archive.write_bytes(b"zip")
-        self.invoke("--zip", path=archive, code=0)
-        archive.write_bytes(b"zip!")
+        archive.write_bytes(b"not a release")
         self.assertIn("不符", self.invoke("--zip", path=archive))
 
 

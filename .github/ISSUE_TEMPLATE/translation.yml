@@ -1,0 +1,35 @@
+name: 翻译纠错
+description: 反馈错字、语气、指代或排版问题。标题请勿剧透。
+title: "【纠错】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容对所有人公开。请用「一句旁白有错字」这样的标题，避免写出角色、路线或情节。
+        把必要的上下文留在下方折叠区。请勿上传存档、整段剧本、成人画面或含个人信息的截图。
+  - type: input
+    id: version
+    attributes:
+      label: 补丁版本
+      description: 看标题菜单右下角。没有标识时请填写「无标识」。
+      placeholder: v1.0.1
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 位置、原句和修改建议
+      description: 保留折叠标记和空行，替换括号中的提示。提交前请在预览中确认已经折叠。
+      value: |
+        <details>
+        <summary>展开查看上下文，可能含剧透</summary>
+
+        所在位置（大概场景即可）
+
+        游戏里的文字（只摘必要的一小句）
+
+        问题和建议（不确定怎么改也可以只说哪里读着奇怪）
+
+        </details>
+    validations:
+      required: true

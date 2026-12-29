@@ -1,0 +1,35 @@
+name: 安装或运行问题
+description: 下载、安装、版本标识、显示或存档兼容性问题。
+title: "【技术】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先对照[安装与冲突说明](https://github.com/verg1l0/kamimaho-hd-cn/blob/main/docs/installation.md)。问题和附件均公开。标题请勿剧透，截图请遮住个人信息和剧情，勿上传游戏文件、成人画面或存档。
+  - type: input
+    id: version
+    attributes:
+      label: 标题菜单右下角的版本号
+      placeholder: v1.0.1、无标识或无法启动
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 哪一步遇到了问题？
+      options:
+        - 下载或校验
+        - 安装、升级或卸载
+        - 启动或标题标识
+        - 游戏显示或存档
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 操作步骤和实际现象
+      description: 请说明系统、是否安装对应的官方 DLC、是否使用其他补丁。若有报错，请隐藏完整路径和用户名。
+      placeholder: 可附上 arc 目录里各个 patch 文件的名称和校验结果。
+    validations:
+      required: true

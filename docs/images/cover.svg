@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 238" width="1120" height="238" role="img" aria-labelledby="title" lang="zh-CN">
+  <title id="title">纸上的魔法使 · Steam 高清版简中精校补丁</title>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="0.3">
+      <stop stop-color="#f7ecd4"/><stop offset=".55" stop-color="#fffaf0"/><stop offset="1" stop-color="#ece0c7"/>
+    </linearGradient>
+    <linearGradient id="leaf">
+      <stop stop-color="#fffbef"/><stop offset=".8" stop-color="#fdf2d6"/><stop offset="1" stop-color="#dcbf87"/>
+    </linearGradient>
+    <path id="star" d="M0-13Q1-1 9 0Q1 1 0 13Q-1 1-9 0Q-1-1 0-13Z"/>
+    <g id="page" stroke-linejoin="round">
+      <path fill="#763a42" stroke="#653335" stroke-width="2" d="M1 3Q-21-12-140-6L-115-58Q-40-71 1-34Z"/>
+      <path fill="#e6ca94" d="M0 0Q-30-16-134-11L-110-64Q-49-77 0-36Z"/>
+      <path fill="url(#leaf)" stroke="#bb9253" d="M0-1Q-32-22-127-17L-101-70Q-39-70 0-36Z"/>
+      <path fill="#fffcf2" stroke="#b69259" d="M0-1Q-25-32-112-31L-84-84Q-25-79 0-38Z"/>
+      <path d="M-84-68Q-44-65-21-43M-88-60Q-50-58-25-41M-93-52Q-58-50-34-40M-97-44L-74-42" fill="none" stroke="#c5a468" stroke-width="1.3"/>
+    </g>
+  </defs>
+  <rect width="1120" height="238" fill="url(#paper)"/>
+  <g fill="none" stroke="#b08c52">
+    <path d="M16 33Q33 33 33 16H1087Q1087 33 1104 33V205Q1087 205 1087 222H33Q33 205 16 205Z"/>
+    <path d="M9 9H1111V229H9Z" opacity=".46"/>
+    <path d="M98 158H598M70 108H42M626 108H654"/>
+    <g opacity=".43" transform="translate(866 125)">
+      <circle r="99"/><circle r="91"/><path d="M-163 0H163M-78 45L0-90L78 45Z"/>
+      <ellipse rx="193" ry="36" transform="rotate(-21)"/>
+      <ellipse rx="172" ry="24" transform="rotate(16)"/>
+    </g>
+  </g>
+  <g fill="#b98a43">
+    <use href="#star" x="70" y="108"/><use href="#star" x="626" y="108"/>
+    <use href="#star" x="744" y="69"/><use href="#star" x="978" y="91"/>
+    <use href="#star" x="1014" y="159"/><use href="#star" x="708" y="140"/>
+    <circle cx="728" cy="99" r="3"/><circle cx="956" cy="68" r="3"/><circle cx="1008" cy="104" r="2"/>
+  </g>
+  <g font-family="'Noto Serif CJK SC','Songti SC',SimSun,serif" text-anchor="middle">
+    <text x="355" y="132" font-size="70" font-weight="bold" letter-spacing="14" fill="#503434">纸上的魔法使</text>
+    <text x="351" y="195" font-size="26" letter-spacing="5" fill="#78434b">Steam 高清版  ·  简中精校补丁</text>
+  </g>
+  <g transform="translate(866 196)">
+    <use href="#page"/><use href="#page" transform="scale(-1 1)"/>
+    <path fill="#9d4f4b" d="M25-23L47-28L67 12L54 7L50 16Z"/>
+    <path fill="#fffef6" stroke="#b69259" d="M0-3Q-9-29-49-61L-10-101Q6-78 0-3Z"/>
+  </g>
+  <path d="M862 136C858 107 883 109 894 78" fill="none" stroke="#af7d3a" stroke-dasharray="3 4"/>
+  <g transform="translate(896 76) rotate(17)" stroke-linejoin="round">
+    <path fill="#803d51" d="M0 0L-39-24L25-12L5 0L-11 15Z"/>
+    <path fill="#c47764" d="M-13-10L33-36L4-1Z"/>
+    <path fill="#a75255" d="M-16-10L-39-24L-6 8L-1 0Z"/>
+    <path fill="#f3c786" d="M-16-10L33-36L-4-7Z"/>
+  </g>
+</svg>
